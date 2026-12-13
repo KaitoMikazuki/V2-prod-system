@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<main class="page">
+    <header class="page-head reveal">
+        <div>
+            <h1 class="page-title">History</h1>
+            <p class="page-sub">Every session, task, purchase and adjustment. Click an entry to edit it.</p>
+        </div>
+        <div class="row">
+            <button class="ghost-btn" id="add-adjustment">± Adjustment</button>
+            <a class="ghost-btn" id="export" href="/history/export.csv">Export CSV</a>
+        </div>
+    </header>
+
+    <section class="filters-bar reveal" style="--i: 1">
+        <div class="chip-group" id="type-chips">
+            <button class="chip on" data-v="">All</button>
+            <button class="chip" data-v="deep">Deep</button>
+            <button class="chip" data-v="shallow">Shallow</button>
+            <button class="chip" data-v="tdl">Tasks</button>
+            <button class="chip" data-v="purchase">Purchases</button>
+            <button class="chip" data-v="adjustment">Adjustments</button>
+        </div>
+        <select class="input compact" id="f-label" aria-label="Label"><option value="">Any label</option></select>
+        <input type="date" class="input compact" id="f-start" aria-label="From">
+        <input type="date" class="input compact" id="f-end" aria-label="To">
+        <input type="search" class="input compact search" id="f-q" placeholder="Search notes, labels, tasks…">
+    </section>
+
+    <div class="hist-summary reveal" style="--i: 2" id="summary"></div>
+    <div id="timeline"></div>
+    <div style="text-align: center; margin-top: 1.5rem"><button class="ghost-btn" id="more" hidden>Load more</button></div>
+</main>
+
+<dialog class="dialog" id="edit"></dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

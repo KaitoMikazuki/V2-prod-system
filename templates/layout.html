@@ -3,27 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../static/style.css">
-    <title>{% block title %}{% endblock %}</title>
-    <nav class="header-nav">
-        <ul>
-            <li><a href="/">FOCI</a></li>
-        </ul>
-        <ul>
-            <li><a href="/statistics">Statistics</a></li>
-        </ul>
-        <ul>
-            <li><a href="/history">History</a></li>
-        </ul>
-        <ul>
-            <li><a href="/purchase">Purchase</a></li>
-        </ul>
-        <ul>
-            <li><a href="/settings">Settings</a></li>
-        </ul>
-    </nav>
+    <title>{% block title %}FOCI{% endblock %} · FOCI</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>try { if (!sessionStorage.getItem("foci.intro")) { document.documentElement.classList.add("intro"); sessionStorage.setItem("foci.intro", "1"); } } catch (e) {}</script>
+    {% block head %}{% endblock %}
 </head>
-<body>
+<body data-page="{{ page }}">
+    <nav class="header-nav">
+        <a href="/" class="brand {% if page == 'home' %}active-brand{% endif %}" aria-label="FOCI home"><span class="brand-word" aria-hidden="true">F<span class="brand-o"></span>CI</span></a>
+        <a href="/tasks" class="{% if page == 'tasks' %}active{% endif %}">Tasks</a>
+        <a href="/statistics" class="{% if page == 'statistics' %}active{% endif %}">Statistics</a>
+        <a href="/history" class="{% if page == 'history' %}active{% endif %}">History</a>
+        <a href="/purchase" class="{% if page == 'purchase' %}active{% endif %}">Purchase</a>
+        <a href="/settings" class="{% if page == 'settings' %}active{% endif %}">Settings</a>
+        <div class="nav-pills">
+            <button class="pill timer-pill" id="timer-pill" hidden title="Focus timer"><span class="dot"></span><span class="num" id="timer-pill-text">00:00</span></button>
+            <a href="/purchase" class="pill balance-pill" id="balance-pill" title="Your point balance">
+                <span class="dot"></span><span class="num" id="balance">{{ '{:,.2f}'.format(nav_balance).rstrip('0').rstrip('.') }}</span> pts
+            </a>
+        </div>
+    </nav>
+
     {% block content %}{% endblock %}
+
+    <div class="toasts" id="toasts" popover="manual" aria-live="polite"></div>
+    <script>window.FOCI_SETTINGS = {{ settings_all | tojson }};</script>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

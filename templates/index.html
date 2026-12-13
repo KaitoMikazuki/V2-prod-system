@@ -1,54 +1,97 @@
 {% extends "layout.html" %}
-{% block title %}Productivity Tracker{% endblock %}
+{% block title %}Focus{% endblock %}
 
 {% block content %}
-<main class="index-main">
+<main class="page">
 
-    <form action="/shallow" id="shallow" method="post" class="focus-form">
-        <h2>Shallow Focus</h2>
-
-        <div class="focus-div">
-            <label for="shallow-minutes" class="u-hidden">Minutes</label>
-            <input type="number" name="minutes" id="shallow-minutes" placeholder="Minutes" required>
-            <label for="shallow-seconds" class="u-hidden">Seconds</label>
-            <input type="number" name="seconds" id="shallow-seconds" placeholder="Seconds">
+    <section class="today-bar">
+        <div class="today-goal reveal">
+            <div class="row"><span class="muted">Today's focus</span><span class="muted" id="goal-text">— / — min</span></div>
+            <div class="big num" id="today-minutes">0m</div>
+            <div class="progress" id="goal-progress"><i></i></div>
         </div>
-        <hr>
-        <label for="shallow-label">Label (optional)</label>
-        <select name="label" id="shallow-label">
-            <option value="" selected disabled></option>
-        </select>
-        
-        <label for="shallow-notes">Notes (optional)</label>
-        <input type="text" name="notes" id="shallow-notes">
-        <button type="submit" class="primary-btn focus-form-submit ">Log</button>
-    </form>
-
-        <form action="/deep" id="deep" method="post" class="focus-form">
-        <h2>Deep Focus</h2>
-
-        <div class="focus-div">
-            <label for="deep-minutes" class="u-hidden">Minutes</label>
-            <input type="number" name="minutes" id="deep-minutes" placeholder="Minutes" required>
-            <label for="deep-seconds" class="u-hidden">Seconds</label>
-            <input type="number" name="seconds" id="deep-seconds" placeholder="Seconds">
-        </div>
-        <hr>
-        <label for="deep-label">Label (optional)</label>
-        <select name="label" id="deep-label">
-            <option value="" selected disabled></option>
-        </select>
-        
-        <label for="deep-notes">Notes (optional)</label>
-        <input type="text" name="notes" id="deep-notes">
-        <button type="submit" class="focus-form-submit primary-btn">Log</button>
-    </form>
-    
-    <section class="tdl-section">
-        <h2>To Do List Tracker</h2>
-        <p>Tasks completed: <span id="tdl-completed">0</span> </p>
-        <button class="primary-btn" id="tdl-button">Completed a task</button>
+        <div class="tile reveal"><div class="k">Points today</div><div class="v num" id="today-points">0</div></div>
+        <div class="tile reveal"><div class="k">Deep today</div><div class="v num" id="today-deep">0m</div></div>
+        <div class="tile reveal"><div class="k">Tasks today</div><div class="v num" id="today-tasks">0</div></div>
     </section>
+
+    <section class="card timer-card reveal" id="timer">
+        <div class="timer-face deep" id="timer-face">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="6"/>
+                <circle class="arc" id="timer-arc" cx="100" cy="100" r="88" fill="none" stroke-width="6"
+                        stroke-dasharray="552.92" stroke-dashoffset="0"/>
+            </svg>
+            <div class="readout">
+                <div class="time" id="timer-time">25:00</div>
+                <div class="sub" id="timer-sub">Deep focus</div>
+            </div>
+        </div>
+
+        <div class="timer-controls">
+            <h2>Focus Timer</h2>
+            <div class="row">
+                <div class="chip-group" id="t-type">
+                    <button class="chip" data-v="deep">Deep</button>
+                    <button class="chip" data-v="shallow">Shallow</button>
+                </div>
+                <span class="faint">·</span>
+                <div class="chip-group" id="t-mode">
+                    <button class="chip" data-v="countdown">Timer</button>
+                    <button class="chip" data-v="stopwatch">Stopwatch</button>
+                </div>
+            </div>
+            <div class="row" id="t-presets-row">
+                <div class="chip-group" id="t-presets"></div>
+                <input type="number" class="input compact custom-min" id="t-custom" min="1" max="600" placeholder="min" aria-label="Custom minutes">
+            </div>
+            <div class="grid-2" style="gap: .8rem">
+                <label class="field combo"><span>Label</span><input class="input compact" id="t-label" placeholder="e.g. coding"></label>
+                <label class="field"><span>Task (optional)</span><select class="input compact" id="t-task"><option value="">—</option></select></label>
+            </div>
+            <label class="field"><span>Notes</span><input class="input compact" id="t-notes" maxlength="400"></label>
+            <div class="row" style="margin-top: .4rem">
+                <button class="primary-btn" id="t-start">Start</button>
+                <button class="primary-btn" id="t-pause" hidden>Pause</button>
+                <button class="primary-btn" id="t-resume" hidden>Resume</button>
+                <button class="primary-btn" id="t-log" hidden>Finish &amp; log</button>
+                <button class="ghost-btn" id="t-reset" hidden>Discard</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="index-main">
+        {% for wt, title in [('shallow', 'Shallow Focus'), ('deep', 'Deep Focus')] %}
+        <form id="{{ wt }}" class="focus-form reveal" data-work-type="{{ wt }}" style="--i: {{ loop.index + 4 }}">
+            <h2><span class="swatch" style="background: var(--{{ wt }}); box-shadow: 0 0 10px var(--{{ wt }})"></span>{{ title }}</h2>
+            <div class="focus-div">
+                <label for="{{ wt }}-minutes" class="u-hidden">Minutes</label>
+                <input type="number" name="minutes" id="{{ wt }}-minutes" placeholder="Minutes" min="0" required>
+                <label for="{{ wt }}-seconds" class="u-hidden">Seconds</label>
+                <input type="number" name="seconds" id="{{ wt }}-seconds" placeholder="Seconds" min="0" max="59">
+            </div>
+            <span class="rate">{{ '%g' % (settings_all[wt ~ '_rate'] / 100) }} pts per minute</span>
+            <hr>
+            <label for="{{ wt }}-label">Label (optional)</label>
+            <div class="combo"><input type="text" name="label" id="{{ wt }}-label" maxlength="40"></div>
+            <label for="{{ wt }}-task">Task (optional)</label>
+            <select name="task_id" id="{{ wt }}-task" class="task-select"><option value="">—</option></select>
+            <label for="{{ wt }}-notes">Notes (optional)</label>
+            <input type="text" name="notes" id="{{ wt }}-notes" maxlength="400">
+            <button type="submit" class="primary-btn focus-form-submit">Log</button>
+        </form>
+        {% endfor %}
+
+        <section class="tdl-section">
+            <h2>To Do List Tracker</h2>
+            <p class="counts">Today: <b id="tdl-today">0</b> &nbsp;·&nbsp; All time: <b id="tdl-completed">0</b></p>
+            <button class="primary-btn" id="tdl-button">Completed a task</button>
+            <a href="/tasks" class="link">Open your to-do list →</a>
+        </section>
+    </div>
 </main>
-<script src="../static/index.js"></script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
 {% endblock %}

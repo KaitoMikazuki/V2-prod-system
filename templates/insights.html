@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% block title %}In-depth statistics{% endblock %}
+{% block head %}<script src="https://cdn.plot.ly/plotly-3.3.0.min.js" charset="utf-8"></script>{% endblock %}
+
+{% block content %}
+<main class="page stats">
+    <header class="reveal" style="text-align: center">
+        <a href="/statistics" class="faint sans">← Overview</a>
+        <h1 class="period-title" id="title" style="margin-top: .4rem">&nbsp;</h1>
+        <p class="page-sub" id="compare-note">&nbsp;</p>
+    </header>
+    <div class="period-bar reveal" style="--i: 1; justify-content: center" id="period"></div>
+
+    <section class="reveal" style="--i: 2">
+        <h2 class="section-title">Totals <small>vs the previous period of the same length</small></h2>
+        <div class="tiles" id="totals"></div>
+    </section>
+
+    <section class="reveal" style="--i: 3">
+        <h2 class="section-title">Averages <small>per calendar day in the period</small></h2>
+        <div class="tiles" id="averages"></div>
+    </section>
+
+    <section class="grid-2 top reveal" style="--i: 4; margin-top: 2.5rem">
+        <div class="chart-card">
+            <h3>Deep vs shallow</h3>
+            <p class="sub">Share of focus time</p>
+            <div class="split-bar" id="split"></div>
+            <div class="legend" id="split-legend"></div>
+        </div>
+        <div class="chart-card">
+            <h3>Streaks &amp; consistency</h3>
+            <p class="sub">A day counts as active if you logged focus or finished a task</p>
+            <div class="tiles" id="streaks" style="grid-template-columns: repeat(2, 1fr)"></div>
+        </div>
+    </section>
+
+    <section class="chart-card reveal" style="--i: 5; margin-top: 2.5rem">
+        <h3>Focus calendar</h3>
+        <p class="sub" id="heat-sub">Daily focus minutes for the year ending on the last day of the period</p>
+        <div class="heatmap-wrap"><div class="heat-months" id="heat-months"></div><div class="heatmap" id="heatmap"></div></div>
+        <div class="heat-scale" id="heat-scale"></div>
+    </section>
+
+    <section class="grid-2 reveal" style="--i: 6; margin-top: 2.5rem">
+        <div class="chart-card">
+            <h3>Most productive day of the week</h3>
+            <p class="sub">Average focus minutes per weekday</p>
+            <div class="chart" id="weekday"></div>
+        </div>
+        <div class="chart-card">
+            <h3>Most productive hour</h3>
+            <p class="sub" id="hours-sub">Focus minutes by hour of day</p>
+            <div class="chart" id="hours"></div>
+        </div>
+    </section>
+
+    <section class="grid-2 reveal" style="--i: 7; margin-top: 2.5rem">
+        <div class="chart-card">
+            <h3>Focus by label</h3>
+            <p class="sub">Total minutes</p>
+            <div class="chart" id="labels"></div>
+        </div>
+        <div class="chart-card">
+            <h3>Focus by task</h3>
+            <p class="sub">Sessions you linked to a to-do item</p>
+            <div id="by-task"></div>
+        </div>
+    </section>
+
+    <section class="grid-2 reveal" style="--i: 8; margin-top: 2.5rem">
+        <div class="chart-card">
+            <div class="row" style="justify-content: space-between">
+                <div><h3>Points earned vs spent</h3><p class="sub" id="ledger-sub">&nbsp;</p></div>
+                <div class="legend"><span><i style="background: var(--deep)"></i>Earned</span><span><i style="background: var(--shallow)"></i>Spent</span></div>
+            </div>
+            <div class="chart" id="ledger"></div>
+        </div>
+        <div class="chart-card">
+            <h3>Balance over time</h3>
+            <p class="sub">Your point balance at the end of each period</p>
+            <div class="chart" id="balance-chart"></div>
+        </div>
+    </section>
+
+    <section class="reveal" style="--i: 9">
+        <h2 class="section-title">Achievements <small id="ach-count"></small></h2>
+        <div class="achievements" id="achievements"></div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endblock %}

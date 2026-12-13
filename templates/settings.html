@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<main class="page">
+    <header class="page-head reveal">
+        <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-sub">Changes apply to new entries — anything already logged keeps the points it earned.</p>
+        </div>
+    </header>
+
+    <form id="settings-form" class="settings-grid">
+        <section class="card quiet reveal" style="--i: 1">
+            <h2>Focus points</h2>
+            <p class="help">Points earned per minute of focus.</p>
+            <label class="setting-row"><span>Deep focus<small>per minute</small></span><input class="input" type="number" step="0.01" min="0" name="deep_rate"></label>
+            <label class="setting-row"><span>Shallow focus<small>per minute</small></span><input class="input" type="number" step="0.01" min="0" name="shallow_rate"></label>
+            <label class="setting-row"><span>“Completed a task” button<small>on the home page</small></span><input class="input" type="number" step="0.01" min="0" name="tdl_value"></label>
+        </section>
+
+        <section class="card quiet reveal" style="--i: 2">
+            <h2>Task points</h2>
+            <p class="help">What a to-do item is worth by priority. A task can override this with “+10pts”.</p>
+            <label class="setting-row"><span style="color: var(--p1)">Priority 1</span><input class="input" type="number" step="0.01" min="0" name="task_points_p1"></label>
+            <label class="setting-row"><span style="color: var(--p2)">Priority 2</span><input class="input" type="number" step="0.01" min="0" name="task_points_p2"></label>
+            <label class="setting-row"><span style="color: var(--p3)">Priority 3</span><input class="input" type="number" step="0.01" min="0" name="task_points_p3"></label>
+            <label class="setting-row"><span>Priority 4<small>no priority</small></span><input class="input" type="number" step="0.01" min="0" name="task_points_p4"></label>
+            <label class="switch"><input type="checkbox" name="subtask_points"><i></i>Sub-tasks earn points too</label>
+            <label class="setting-row"><span>Minutes per task<small>how much a task counts as in the minutes chart</small></span><input class="input" type="number" min="0" name="task_minutes_equiv"></label>
+        </section>
+
+        <section class="card quiet reveal" style="--i: 3">
+            <h2>Timer &amp; alarm</h2>
+            <label class="setting-row"><span>Presets<small>minutes, comma separated</small></span><input class="input" name="timer_presets"></label>
+            <label class="setting-row"><span>Alarm sound</span>
+                <select class="input" name="alarm_sound">
+                    <option value="chime">Chime</option><option value="bell">Bell</option><option value="digital">Digital</option><option value="none">None</option>
+                </select></label>
+            <label class="setting-row"><span>Volume</span><input type="range" min="0" max="1" step="0.05" name="alarm_volume"></label>
+            <div class="row"><button type="button" class="ghost-btn" id="preview-sound">▶ Preview sound</button></div>
+            <label class="switch"><input type="checkbox" name="alarm_repeat"><i></i>Keep ringing until dismissed</label>
+            <label class="switch"><input type="checkbox" name="notifications"><i></i>Desktop notification when a session ends</label>
+            <div class="row"><button type="button" class="ghost-btn" id="notif-permission">Allow notifications in this browser</button><span class="faint sans" id="notif-state"></span></div>
+        </section>
+
+        <section class="card quiet reveal" style="--i: 4">
+            <h2>Goals &amp; general</h2>
+            <label class="setting-row"><span>Daily focus goal<small>minutes</small></span><input class="input" type="number" min="1" max="1440" name="daily_goal_minutes"></label>
+            <label class="setting-row"><span>Timezone</span><input class="input" name="timezone" list="tz-list"></label>
+            <datalist id="tz-list"><option value="Asia/Manila"><option value="Asia/Singapore"><option value="Asia/Tokyo"><option value="Europe/London"><option value="America/New_York"><option value="America/Los_Angeles"><option value="UTC"></datalist>
+            <label class="switch"><input type="checkbox" name="achievement_toasts"><i></i>Show achievement pop-ups</label>
+        </section>
+
+        <section class="card quiet reveal" style="--i: 5">
+            <h2>Labels</h2>
+            <p class="help">Renaming onto an existing label merges them. Deleting removes the label from past entries.</p>
+            <div class="row"><input class="input compact" id="new-label" placeholder="New label" maxlength="40" style="flex: 1"><button type="button" class="ghost-btn" id="add-label">Add</button></div>
+            <div class="labels-list" id="labels"></div>
+        </section>
+
+        <section class="card quiet reveal" style="--i: 6">
+            <h2>Data</h2>
+            <p class="help">Download a copy of everything, or bring data back in. You'll see what's in a file before anything changes.</p>
+            <div class="row">
+                <a class="ghost-btn" href="/settings/backup">Download database backup</a>
+                <a class="ghost-btn" href="/history/export.csv">Export history as CSV</a>
+            </div>
+            <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Import a file">
+                <strong>Import from file</strong>
+                <span>Drop a <b>.csv</b> history export or a <b>.db</b> backup here, or click to choose one</span>
+                <input type="file" id="import-file" accept=".csv,.db,text/csv" hidden>
+            </div>
+        </section>
+
+        <section class="card quiet danger-zone reveal" style="--i: 7; grid-column: 1 / -1">
+            <div>
+                <h2>Reset everything</h2>
+                <p class="help">Deletes every session, task, reward, purchase, label and achievement, so FOCI is back to a fresh install. This can't be undone, so download a backup first.</p>
+            </div>
+            <button type="button" class="ghost-btn danger" id="reset-btn">Reset FOCI…</button>
+        </section>
+
+        <div class="save-bar" style="grid-column: 1 / -1"><button class="primary-btn" type="submit" id="save">Save settings</button></div>
+    </form>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

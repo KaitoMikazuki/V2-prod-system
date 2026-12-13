@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<main class="tasks-wrap">
+    <header class="page-head reveal">
+        <div>
+            <h1 class="page-title">Tasks</h1>
+            <p class="page-sub" id="task-count">&nbsp;</p>
+        </div>
+        <div class="tasks-toolbar">
+            <label class="switch" title="Show completed tasks"><input type="checkbox" id="show-completed"><i></i><span class="muted">Completed</span></label>
+            <select class="input compact" id="sort" aria-label="Sort tasks" style="width: auto">
+                <option value="manual">Sort: Manual</option>
+                <option value="date">Sort: Due date</option>
+                <option value="priority">Sort: Priority</option>
+            </select>
+        </div>
+    </header>
+
+    <div id="top-quick-add" class="reveal" style="--i: 1"></div>
+    <div id="task-list" class="reveal" style="--i: 2"></div>
+</main>
+
+<dialog class="dialog wide" id="detail"></dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/nlp.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+{% endblock %}

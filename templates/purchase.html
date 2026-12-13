@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Purchase{% endblock %}
+
+{% block content %}
+<main class="page">
+    <section class="shop-hero">
+        <div class="card balance-card reveal">
+            <span class="label sans">Balance</span>
+            <span class="amount" id="big-balance">0</span>
+            <span class="muted sans">points to spend</span>
+        </div>
+        <div class="card goal-card reveal" style="--i: 1" id="goal"></div>
+    </section>
+
+    <div class="page-head reveal" style="--i: 2; margin-bottom: 1.2rem">
+        <h2 class="section-title" style="margin: 0">Rewards</h2>
+        <button class="ghost-btn" id="custom">Custom purchase</button>
+    </div>
+    <section class="rewards" id="rewards"></section>
+
+    <h2 class="section-title reveal" style="--i: 4">Recent purchases <small><a href="/history?type=purchase" class="faint">see all in history →</a></small></h2>
+    <section class="purchases-list reveal" style="--i: 5" id="recent"></section>
+</main>
+
+<dialog class="dialog" id="reward-dialog"></dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/purchase.js') }}"></script>
+{% endblock %}
